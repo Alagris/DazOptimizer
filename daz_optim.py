@@ -366,6 +366,7 @@ class DazOptimizer:
         body = self.get_body_mesh()
         eyelashes_uv_layer = eyelashes.data.uv_layers.active.name
         body_uv_layer = body.data.uv_layers.active.name
+        body_materials = list(body.data.materials)
         if not join_uvs:
             toon_uv_name = eyelashes.data.uv_layers.active.name = NEW_TOON_EYELASHES_UV_MAP
             for mat in eyelashes.data.materials:
@@ -385,6 +386,12 @@ class DazOptimizer:
             for v, new_uv in zip(body_uvs.data, body_np):
                 v.uv = new_uv
             body.data.uv_layers.remove(eyelashes_uvs)
+            for mat in body_materials:
+                if mat is None or mat.node_tree is None:
+                    continue
+                for node in mat.node_tree.nodes:
+                    if node.type == 'NORMAL_MAP' and node.space == 'TANGENT':
+                        node.uv_map = body_uv_layer
 
     def give_erection(self):
         import mathutils
@@ -551,7 +558,7 @@ class DazOptimizer:
                             loop_uv = loop[uv_layer]
                             uv = np.array(loop_uv.uv)
                             dist = np.linalg.norm(uv - center)
-                            loop.vert.select_set(dist < 0.044)
+                            loop.vert.select_set(bool(dist < 0.044))
 
                 select_loop([0.25, 0.75])
                 bpy.ops.mesh.edge_face_add()
@@ -710,7 +717,7 @@ class DazOptimizer:
                 if m.type == "SUBSURF":
                     o.modifiers.remove(m)
 
-    def merge_all_rigs(self):
+    def merge_all_rigs(self, merge_clothes=True, merge_hair=True, merge_cum=True, transfer_hair_bones=False):
         bpy.ops.object.hide_view_clear() # this seems important. Otherwise things might glitch
         body_rig = self.get_body_rig()
         select_object(body_rig)
@@ -719,7 +726,17 @@ class DazOptimizer:
             if o == body_rig:
                 continue
             if isinstance(o.data, bpy.types.Armature):
-                if not is_sub_rig(o.data, body_rig.data) and (is_hair(o) or ClothesStore.get_store().is_clothes(o) or is_cum(o)):
+                is_it_hair = is_hair(o)
+                is_it_clothes = ClothesStore.get_store().is_clothes(o)
+                is_it_cum = is_cum(o)
+                # will merge anything unless explicitly forbidden by the merge flags
+                forbidden_to_merge = (not merge_hair and is_it_hair
+                                  or not merge_clothes and is_it_clothes
+                                  or not merge_cum and is_it_cum)
+                # golden palace or other grafts should be merged and their extra bones transferred
+                merge_only_if_sub_rig = (is_it_hair and not transfer_hair_bones) or is_it_clothes or is_it_cum
+                if forbidden_to_merge or (merge_only_if_sub_rig and not is_sub_rig(o.data, body_rig.data)):
+                    o.select_set(False)
                     o.hide_viewport = True
                     o.hide_set(True)
                     print("Ignore", o)
@@ -729,9 +746,9 @@ class DazOptimizer:
                     o.hide_set(False)
                     # o.data.hide_set(False)
                     o.select_set(True)
-                for c in o.children:
-                    if isinstance(c.data, bpy.types.Mesh):
-                        meshes.append(c.name)
+                    for c in o.children:
+                        if isinstance(c.data, bpy.types.Mesh):
+                            meshes.append(c.name)
         bpy.ops.daz.merge_rigs()
         for o in bpy.data.objects:
             o.hide_viewport = False
@@ -814,7 +831,7 @@ class DazOptimizer:
             if full_loop:
                 for loop in face.loops:
                     selection[loop.index] = True
-            face.select_set(full_loop)
+            face.select_set(bool(full_loop))
 
         # bm.select_mode = {'VERT', 'EDGE', 'FACE'}
         bm.select_flush_mode()
@@ -927,8 +944,47 @@ class DazOptimizer:
             all_filepaths = DazOptimizer.find_body_part_textures(mats)
         for mat in mats:
             body_part = mat.name.rstrip('0123456789-_.')
-            body_part_filepaths = all_filepaths[body_part]
+            body_part_filepaths = dict(all_filepaths[body_part])
+            baked_base_color = DazOptimizer.find_prebaked_base_color(mat)
+            if baked_base_color is not None:
+                body_part_filepaths['Base Color'] = [baked_base_color]
             NodesUtils.gen_simple_material(mat, body_part_filepaths, clear_all=True)
+
+    @staticmethod
+    def find_prebaked_base_color(mat):
+        baked_dir = bpy.path.abspath("//baked")
+        if not os.path.isdir(baked_dir):
+            return None
+
+        candidates = set()
+        for socket in DazOptimizer.find_sockets_of_each_map_type(mat)['Base Color']:
+            for link in socket.links:
+                filename = f"{mat.name}_{link.from_node.name} {link.from_socket.name}.png"
+                path = os.path.join(baked_dir, filename)
+                if os.path.isfile(path):
+                    candidates.add(path)
+
+        if not candidates and bpy.context.scene.get('bake_diffuse', True):
+            prefix = f"{mat.name}_"
+            candidates = {
+                os.path.join(baked_dir, filename)
+                for filename in os.listdir(baked_dir)
+                if filename.startswith(prefix) and filename.lower().endswith(".png")
+            }
+
+        if len(candidates) > 1:
+            raise RuntimeError(
+                f"Multiple saved material bake images match {mat.name}; "
+                "cannot identify its Base Color bake"
+            )
+        if not candidates:
+            return None
+
+        path = next(iter(candidates))
+        image = bpy.data.images.load(path, check_existing=True)
+        image.colorspace_settings.name = 'sRGB'
+        print(f"Using pre-baked Base Color for {mat.name}: {path}")
+        return image
 
     def collect_bakeable_mats(self):
         BODY_M = self.get_body_mesh()
@@ -1279,7 +1335,16 @@ class DazOptimizer:
                     eyelashes_tile = open_img(eyebrows_filepaths, map_type, [s4, s4])
             eyes_tile = None
             if map_type in eyes_filepaths and len(eyes_filepaths[map_type])>0:
-                eyes_tile = open_img(eyes_filepaths, map_type,  [s4, s4])
+                eyes_tile = open_img(eyes_filepaths, map_type)
+                if eyes_tile is not None:
+                    eye_height, eye_width = eyes_tile.shape[:2]
+                    if eye_width == eye_height:
+                        eyes_tile = eyes_tile[:eye_height // 2]
+                    elif eye_width != 2 * eye_height:
+                        raise ValueError(
+                            f"Expected square or 2:1 eye texture, got {eye_width}x{eye_height}"
+                        )
+                    eyes_tile = np.array(Image.fromarray(eyes_tile).resize((s4, s8)))
             nails_tile = None
             if map_type in nails_filepaths and len(nails_filepaths[map_type])>0:
                 nails_tile = open_img(nails_filepaths, map_type,  [s4, s4])
@@ -1363,8 +1428,8 @@ class DazOptimizer:
             if mouth_tile is not None:
                 assign_img(mouth_tile, s2 - s4, s2, s+s4, s + s4*2)
             if eyes_tile is not None:
-                assign_img(eyes_tile[:s8], s2 - s4 - s8, s2 - s4, s + s4 * 1, s + s4 * 2)
-                assign_img(eyes_tile[:s8], s2 - s4 - s8, s2 - s4, s + s4 * 2, s + s4 * 3)
+                assign_img(eyes_tile, s2 - s4 - s8, s2 - s4, s + s4 * 1, s + s4 * 2)
+                assign_img(eyes_tile, s2 - s4 - s8, s2 - s4, s + s4 * 2, s + s4 * 3)
             if genital_tile is not None:
                 assign_img(genital_tile, s2 - s4, s2, s + s4 * 2, s + s4 * 3)
             if eyelashes_tile is not None:
@@ -1522,7 +1587,7 @@ class DazOptimizer:
         #     if mesh_url in fav_morphs:
         #         print("===== loading for", repr(obj), "=====")
         #         select_object(obj)
-        bpy.ops.daz.load_favo_morphs(filepath=fav_morphs_path)
+        bpy.ops.daz.load_json_favorites(filepath=fav_morphs_path)
 
     def rebind_loaded_fav_morphs(self):
         body = self.get_body_mesh()
@@ -1714,6 +1779,7 @@ class DazOptimizer:
         out_of_bounds = np.logical_and(1 < base_layer_np[:, 0], is_arms_legs_head_body)
         base_layer_np[out_of_bounds] += [-1, 0.5]
         gp_np = None
+        is_outer_gp = None
         is_t = bpy.context.scene.get('daz_optim_toon')
         if NEW_GP_UV_MAP in BODY_M.data.uv_layers:
             gp_layer = BODY_M.data.uv_layers[NEW_GP_UV_MAP]
@@ -1723,7 +1789,9 @@ class DazOptimizer:
             if is_t or not use_full_gp:
                 is_outer_gp = gp_layer_np[:, 0] > 0.5
                 is_gp = np.logical_and(is_gp, np.logical_not(is_outer_gp))
+
             gp_np = gp_layer_np[is_gp]
+
         elif NEW_WK_UV_MAP in BODY_M.data.uv_layers:
             gp_layer = BODY_M.data.uv_layers[NEW_WK_UV_MAP]
             gp_layer_np = np.array([v.uv for v in gp_layer.data])
@@ -1763,8 +1831,9 @@ class DazOptimizer:
             base_layer_np[is_eye_socket] = eye_socket_np
         if gp_np is not None:
             base_layer_np[is_gp] = np.mod(gp_np, 1) / 8 + [s + s4 * 2, 0]
-            #if not use_full_gp:
-            #    base_layer_np[is_outer_gp] += np.array([0.5,0]) + BODY_TRANS
+            if not use_full_gp and is_outer_gp is not None:
+                outer_gp_uvs = np.mod(base_layer_np[is_outer_gp], 0.5)
+                base_layer_np[is_outer_gp] = outer_gp_uvs + [0.5, 0] + BODY_TRANS
         base_layer_np[is_mouth] = np.mod(mouth_np, 1) / 8 + [s + s4, 0]
         if eyelashes_np is not None:
             if TRANSPARENT_TOON_EYELASHES_MAT_NAME in BODY_M.material_slots or TRANSPARENT_TOON_EYEBROWS_MAT_NAME in BODY_M.material_slots:
@@ -1809,7 +1878,7 @@ class DazOptimizer:
             if full_loop:
                 for loop in face.loops:
                     selection[loop.index] = True
-            face.select_set(full_loop)
+            face.select_set(bool(full_loop))
 
         # bm.select_mode = {'VERT', 'EDGE', 'FACE'}
         bm.select_flush_mode()
@@ -1835,9 +1904,11 @@ class DazOptimizer:
         bpy.context.scene.tool_settings.transform_pivot_point = 'MEDIAN_POINT'
         bpy.context.scene.transform_orientation_slots[0].type = 'GLOBAL'
         for c in clothes:
-            s = 1+c.skin_tight
-            s = (s, s, s)
-            scale_in_edit_mode(c.obj, s)
+            scaling = c.skin_tight if c.skin_tight >= 0 else PANTIE_SCALING
+            scale_factor = 1 + scaling
+            if scale_factor <= 0:
+                raise ValueError(f"Invalid panties scale factor for {c.obj.name}: {scale_factor}")
+            scale_in_edit_mode(c.obj, (scale_factor, scale_factor, scale_factor))
         bpy.ops.object.mode_set(mode='OBJECT')
 
     def fit_clothes(self):
@@ -2038,12 +2109,15 @@ class DazOptimizer:
         for channel in ['Base Color', 'Roughness', 'Normal']:
             if not bpy.context.scene.get('gp_lacks_' + channel, False):
                 name = 'GP_Baked_' + channel
-                if name in bpy.data.images:
-                    filepaths[channel] = bpy.data.images[name]
+                p = self.get_gp_texture_path(channel)
+                if os.path.exists(p):
+                    image = bpy.data.images.load(p, check_existing=True)
+                elif name in bpy.data.images:
+                    image = bpy.data.images[name]
                 else:
-                    p = os.path.join(self.workdir, self.name + "_" + channel + '_gp_baked.png')
-                    if os.path.exists(p):
-                        filepaths[channel] = bpy.data.images.load(p)
+                    raise FileNotFoundError(f"Missing saved Golden Palace {channel} bake: {p}")
+                image.colorspace_settings.name = 'sRGB' if channel == 'Base Color' else 'Non-Color'
+                filepaths[channel] = image
         for mat in mesh.data.materials:
             if mat.name.startswith("GP_"):
                 NodesUtils.gen_simple_material(mat, filepaths, uvs=NEW_GP_UV_MAP, clear_all=True, keep_shells=False)
@@ -2060,7 +2134,7 @@ class DazOptimizer:
         baked_gp_imgs = {}
         for idx, channel in enumerate(['Base Color', 'Roughness', 'Normal']):
             name = 'GP_Baked_'+channel
-            if 'GP_Baked' in bpy.data.images:
+            if name in bpy.data.images:
                 baked_gp_img = bpy.data.images[name]
             else:
                 gp_baked_path = os.path.join(self.workdir, self.name + "_" + channel + '_gp_baked.png')
@@ -3421,7 +3495,15 @@ class DazOptimizer:
     def serialize_extra_clothes(self):
         for o in bpy.data.objects:
             if not o.hide_get() and isinstance(o.data, bpy.types.Mesh) and o.name.endswith(" Mesh"):
-                print("'"+o.name[:-len(" Mesh")]+"': ClothesMeta('"+o.data.daz_importer.DazFingerPrint+"', -1, "+str('panties' in o.name.lower())+"),")
+                name = json.dumps(o.name[:-len(" Mesh")])
+                fingerprint = json.dumps(o.data.daz_importer.DazFingerPrint)
+                panties = json.dumps('panties' in o.name.lower())
+                print(f'    {name}: {{')
+                print(f'        "fingerprint": {fingerprint},')
+                print('        "skin_tight": -1,')
+                print('        "symmetrical": false,')
+                print(f'        "panties": {panties}')
+                print('    },')
 
     def export_hair_to_fbx(self):
         root = bpy.data.objects.get('root')

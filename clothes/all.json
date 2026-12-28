@@ -664,5 +664,105 @@
         "fingerprint":"28865-57464-28599",
         "skin_tight":-1,
         "panties":false
+    },
+    "BattleMage_Medallion": {
+        "fingerprint": "16291-32492-16202",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "BattleMage_Sandals": {
+        "fingerprint": "15552-30610-15084",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "BattleMage_Shirt": {
+        "fingerprint": "59984-117646-57745",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "BattleMage_Skirt": {
+        "fingerprint": "62529-124028-61617",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "FH ArmCover": {
+        "fingerprint": "5488-10572-5088",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "FH Boots": {
+        "fingerprint": "19892-39186-19302",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "FH Collar": {
+        "fingerprint": "2391-4640-2256",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "FH Skirt": {
+        "fingerprint": "5984-11816-5832",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "FH Sleeves": {
+        "fingerprint": "2652-5252-2600",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "FH Top": {
+        "fingerprint": "2386-4596-2212",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "FH Torso": {
+        "fingerprint": "5537-10622-5096",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "KuJ Bracelet 02 L": {
+        "fingerprint": "3252-6456-3208",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "KuJ Bracelet 02 R": {
+        "fingerprint": "3252-6456-3208",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "KuJ Cloth Shoes": {
+        "fingerprint": "4622-9194-4574",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "Soaring Dragon Kung Fu Dress": {
+        "fingerprint": "15905-31513-15606",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "VALBattleMage_Bracers": {
+        "fingerprint": "16106-30990-14938",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "VALBattleMage_Pantie": {
+        "fingerprint": "582-1067-484",
+        "skin_tight": -1,
+        "panties": true
+    },
+    "White Witch Dress": {
+        "fingerprint": "22767-45315-22576",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "White Witch Heels": {
+        "fingerprint": "7882-15580-7704",
+        "skin_tight": -1,
+        "panties": false
+    },
+    "White Witch Sleeves": {
+        "fingerprint": "19852-39574-19726",
+        "skin_tight": -1,
+        "panties": false
     }
 }

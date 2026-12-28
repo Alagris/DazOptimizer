@@ -29,7 +29,7 @@ def install_libraries():
     try:
         import scpipy
     except ModuleNotFoundError:
-        to_install+=" scipy==1.10"
+        to_install+=" scipy" # ==1.10
 
     if to_install!="":
         py_exe = sys.executable
@@ -218,6 +218,7 @@ operators = [
     EntryOp(HideAllCum, "Hide all cum"),
     EntryOp(ShowAllCum, "Show all cum"),
     EntryOp(HideAllRigs, "Hide all rigs"),
+    EntryOp(ShowAllObjects, "Show all objects"),
     EntryOp(UnlockEverything, "Unlock everything"),
     EntryOp(DazAlignPoseQuinn, "Align pose to ue5"),
     EntryOp(RemoveDazBoneConstraints, "Remove daz bone constraints"),

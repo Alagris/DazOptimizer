@@ -919,6 +919,8 @@ def camel_case_to_spaces(text:str)->str:
     return re.sub(r'((?<=[a-z])[A-Z0-9]|(?<!\A)[A-Z](?=[a-z]))', r' \1', text)
 
 def is_sub_rig(sub_rig, super_rig):
+    if not sub_rig.bones:
+        return False
     for bone in sub_rig.bones:
         if bone.name not in super_rig.bones:
             return False

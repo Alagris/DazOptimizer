@@ -415,6 +415,7 @@ class ClothesMeta:
         self.skin_tight = item.get('skin_tight', -1)
         self.skin_tight = constants.CLOTHES_CONSTANTS.get(self.skin_tight, self.skin_tight)
         self.panties = item.get('panties', False)
+        self.symmetrical = item.get('symmetrical', False)
         self.obj = None
         self.dont_resize = item.get('dont_resize', False)
 
