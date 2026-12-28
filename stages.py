@@ -1211,6 +1211,55 @@ class DazOptimizeHair_operator(bpy.types.Operator):
         return {'FINISHED'}
 
 
+class DazJoinHairStripQuads_operator(bpy.types.Operator):
+    """ Reduce topology in elongated rectangular quad-grid hair strips """
+    bl_idname = "dazoptim.join_hair_strip_quads"
+    bl_label = "Join Hair Strip Quads"
+    bl_options = {"REGISTER", "UNDO"}
+
+    max_width_angle: bpy.props.FloatProperty(
+        name="Max width angle (degrees)",
+        description="Only join across the strip width when adjacent face normals differ by at most this angle",
+        default=15.0,
+        min=0.0,
+        max=180.0,
+        precision=1,
+    )
+    max_strip_length: bpy.props.FloatProperty(
+        name="Max joined length",
+        description="Maximum accumulated length of consecutive quads joined along the strip",
+        default=0.1,
+        min=0.001,
+        subtype='DISTANCE',
+    )
+
+    @classmethod
+    def poll(cls, context):
+        obj = context.active_object
+        return obj is not None and obj.type == 'MESH' and obj.mode == 'OBJECT'
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self)
+
+    def execute(self, context):
+        width_edges, length_edges = DazOptimizer(
+            workdir="",
+            name="",
+        ).join_hair_strip_quads(
+            context.active_object,
+            self.max_width_angle,
+            self.max_strip_length,
+        )
+        if width_edges == 0 and length_edges == 0:
+            self.report({'INFO'}, "No eligible hair-strip edges found")
+        else:
+            self.report(
+                {'INFO'},
+                f"Reduced across {width_edges} width edges and {length_edges} length edges",
+            )
+        return {'FINISHED'}
+
+
 class DazDetachHairFromSkeleton_operator(bpy.types.Operator):
     """ Detach hair from skeleton """
     bl_idname = "dazoptim.detach_hair_from_skeleton"
@@ -1346,10 +1395,49 @@ class DazReorientBones_operator(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        return UNLOCK or check_stage(context, [DazConvertToUe5Skeleton_operator], [DazReorientBones_operator, AddUe5IkBones, DazDetachHairFromSkeleton_operator])
+        return UNLOCK or check_stage(
+            context,
+            [DazConvertToUe5Skeleton_operator],
+            [
+                DazReorientBones_operator,
+                DazBlenderifyRig_operator,
+                AddUe5IkBones,
+                DazDetachHairFromSkeleton_operator,
+            ],
+        )
 
     def execute(self, context):
         DazOptimizer().reorient_bones()
+        pass_stage(self)
+        return {'FINISHED'}
+
+
+class DazBlenderifyRig_operator(bpy.types.Operator):
+    """ Align single-child bone tails to their child heads on the body and child rigs """
+    bl_idname = "dazoptim.blenderify_rig"
+    bl_label = "Blenderify rig"
+    bl_options = {"REGISTER", "UNDO"}
+    stage_id = 'F'
+
+    @classmethod
+    def poll(cls, context):
+        return UNLOCK or check_stage(
+            context,
+            [DazConvertToUe5Skeleton_operator],
+            [
+                DazReorientBones_operator,
+                DazBlenderifyRig_operator,
+                AddUe5IkBones,
+                DazDetachHairFromSkeleton_operator,
+            ],
+        )
+
+    def execute(self, context):
+        changed_bones, synchronized_rigs = DazOptimizer().blenderify_rig()
+        self.report(
+            {'INFO'},
+            f"Aligned {changed_bones} bones on the main rig; synchronized {synchronized_rigs} child rigs",
+        )
         pass_stage(self)
         return {'FINISHED'}
 

@@ -440,9 +440,21 @@ class ClothesStore:
 
     def __init__(self):
         import json
-        clothes_path = ClothesStore.get_clothes_path('all')
-        with open(clothes_path, 'r') as f:
-            clothes = json.load(f)
+        clothes = {}
+        clothes_paths = sorted(
+            collect_resource_paths('clothes', '.json'),
+            key=lambda path: (
+                os.path.basename(path).lower() != 'all.json',
+                os.path.basename(path).lower(),
+                os.path.normcase(os.path.abspath(path)),
+            ),
+        )
+        for clothes_path in clothes_paths:
+            with open(clothes_path, 'r') as f:
+                custom_clothes = json.load(f)
+            if not isinstance(custom_clothes, dict):
+                raise ValueError("Clothes JSON must contain an object keyed by cloth name: " + clothes_path)
+            clothes.update(custom_clothes)
         self.metas = {k: ClothesMeta(v) for k, v in clothes.items()}
 
     def get(self, name):

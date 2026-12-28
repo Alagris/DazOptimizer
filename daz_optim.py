@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import sys
+import math
 
 import base64
 import urllib
@@ -1911,6 +1912,512 @@ class DazOptimizer:
             scale_in_edit_mode(c.obj, (scale_factor, scale_factor, scale_factor))
         bpy.ops.object.mode_set(mode='OBJECT')
 
+    def join_hair_strip_quads(self, obj, max_width_angle, max_strip_length):
+        if obj is None or obj.type != 'MESH':
+            raise ValueError("Select a mesh object containing hair strips")
+        if obj.mode != 'OBJECT':
+            raise ValueError("Switch to Object Mode before joining hair strip quads")
+        if not 0 <= max_width_angle <= 180:
+            raise ValueError("Maximum width angle must be between 0 and 180 degrees")
+        if max_strip_length <= 0:
+            raise ValueError("Maximum strip length must be positive")
+        if obj.data.shape_keys is not None:
+            raise ValueError("Hair-strip simplification does not support meshes with shape keys")
+
+        bm = bmesh.new()
+        try:
+            bm.from_mesh(obj.data)
+            world_matrix = obj.matrix_world
+            normal_matrix = world_matrix.to_3x3().inverted_safe().transposed()
+            world_positions = {v: world_matrix @ v.co for v in bm.verts}
+            uv_layers = [
+                bm.loops.layers.uv.get(name)
+                for name in bm.loops.layers.uv.keys()
+            ]
+
+            long_edges = {}
+            short_edges = {}
+            face_lengths = {}
+            for face in bm.faces:
+                if len(face.verts) != 4:
+                    continue
+                edges = [loop.edge for loop in face.loops]
+                lengths = [
+                    (world_positions[edge.verts[0]] - world_positions[edge.verts[1]]).length
+                    for edge in edges
+                ]
+                pair_a = (lengths[0] + lengths[2]) * 0.5
+                pair_b = (lengths[1] + lengths[3]) * 0.5
+                if pair_a >= pair_b * 1.1:
+                    long_pair, short_pair = pair_a, pair_b
+                    long_edges[face] = {edges[0], edges[2]}
+                    short_edges[face] = {edges[1], edges[3]}
+                elif pair_b >= pair_a * 1.1:
+                    long_pair, short_pair = pair_b, pair_a
+                    long_edges[face] = {edges[1], edges[3]}
+                    short_edges[face] = {edges[0], edges[2]}
+                else:
+                    continue
+                if short_pair > 0:
+                    face_lengths[face] = long_pair
+
+            quad_faces = {face for face in bm.faces if len(face.verts) == 4}
+            grid_adjacency = {face: set() for face in quad_faces}
+            grid_width_graph = {face: set() for face in quad_faces}
+            grid_length_graph = {face: set() for face in quad_faces}
+            grid_edge_by_pair = {}
+            invalid_grid_faces = set()
+            for edge in bm.edges:
+                linked_faces = list(edge.link_faces)
+                linked_quads = [face for face in linked_faces if face in quad_faces]
+                if len(linked_faces) > 2:
+                    invalid_grid_faces.update(linked_quads)
+                elif len(linked_faces) == 2:
+                    face_a, face_b = linked_faces
+                    if len(linked_quads) == 1:
+                        invalid_grid_faces.add(linked_quads[0])
+                    elif len(linked_quads) == 2:
+                        pair = frozenset((face_a, face_b))
+                        if pair in grid_edge_by_pair:
+                            invalid_grid_faces.update((face_a, face_b))
+                        grid_edge_by_pair[pair] = edge
+                        grid_adjacency[face_a].add(face_b)
+                        grid_adjacency[face_b].add(face_a)
+                        if (face_a not in face_lengths or face_b not in face_lengths):
+                            invalid_grid_faces.update((face_a, face_b))
+                        elif edge in long_edges[face_a] and edge in long_edges[face_b]:
+                            grid_width_graph[face_a].add(face_b)
+                            grid_width_graph[face_b].add(face_a)
+                        elif edge in short_edges[face_a] and edge in short_edges[face_b]:
+                            grid_length_graph[face_a].add(face_b)
+                            grid_length_graph[face_b].add(face_a)
+                        else:
+                            invalid_grid_faces.update((face_a, face_b))
+
+            def axis_components(faces, graph):
+                remaining = set(faces)
+                components = []
+                while remaining:
+                    start = remaining.pop()
+                    component = {start}
+                    stack = [start]
+                    while stack:
+                        face = stack.pop()
+                        neighbors = graph[face] & faces
+                        if len(neighbors) > 2:
+                            return None
+                        for neighbor in neighbors:
+                            if neighbor in remaining:
+                                remaining.remove(neighbor)
+                                component.add(neighbor)
+                                stack.append(neighbor)
+                    edge_count = sum(len(graph[face] & component) for face in component) // 2
+                    if edge_count != len(component) - 1:
+                        return None
+                    components.append(component)
+                return components
+
+            def ordered_axis_path(path, graph):
+                if len(path) == 1:
+                    return list(path)
+                endpoints = [
+                    face for face in path
+                    if len(graph[face] & path) == 1
+                ]
+                if len(endpoints) != 2:
+                    return None
+                ordered = [endpoints[0]]
+                previous = None
+                while len(ordered) < len(path):
+                    current = ordered[-1]
+                    neighbors = [
+                        neighbor for neighbor in graph[current] & path
+                        if neighbor != previous
+                    ]
+                    if len(neighbors) != 1:
+                        return None
+                    ordered.append(neighbors[0])
+                    previous = current
+                return ordered
+
+            valid_grids = []
+            unvisited = set(quad_faces)
+            while unvisited:
+                start = unvisited.pop()
+                component = {start}
+                stack = [start]
+                while stack:
+                    face = stack.pop()
+                    for neighbor in grid_adjacency[face]:
+                        if neighbor in unvisited:
+                            unvisited.remove(neighbor)
+                            component.add(neighbor)
+                            stack.append(neighbor)
+
+                if (component & invalid_grid_faces
+                        or not component.issubset(face_lengths)):
+                    continue
+                row_paths = axis_components(component, grid_length_graph)
+                column_paths = axis_components(component, grid_width_graph)
+                if row_paths is None or column_paths is None:
+                    continue
+                rows = len(row_paths)
+                columns = len(column_paths)
+                if (any(len(path) != columns for path in row_paths)
+                        or any(len(path) != rows for path in column_paths)
+                        or len(component) != rows * columns):
+                    continue
+                row_ids = {
+                    face: index
+                    for index, path in enumerate(row_paths)
+                    for face in path
+                }
+                column_ids = {
+                    face: index
+                    for index, path in enumerate(column_paths)
+                    for face in path
+                }
+                if (any(len({column_ids[face] for face in path}) != columns
+                        for path in row_paths)
+                        or any(len({row_ids[face] for face in path}) != rows
+                               for path in column_paths)):
+                    continue
+                row_adjacencies = [
+                    {
+                        frozenset((column_ids[face], column_ids[neighbor]))
+                        for face in path
+                        for neighbor in grid_length_graph[face] & path
+                    }
+                    for path in row_paths
+                ]
+                column_adjacencies = [
+                    {
+                        frozenset((row_ids[face], row_ids[neighbor]))
+                        for face in path
+                        for neighbor in grid_width_graph[face] & path
+                    }
+                    for path in column_paths
+                ]
+                if (any(adjacencies != row_adjacencies[0]
+                        for adjacencies in row_adjacencies[1:])
+                        or any(adjacencies != column_adjacencies[0]
+                               for adjacencies in column_adjacencies[1:])):
+                    continue
+                if rows <= 2 * columns and columns <= 2 * rows:
+                    continue
+                first_row = ordered_axis_path(row_paths[0], grid_length_graph)
+                first_column = ordered_axis_path(column_paths[0], grid_width_graph)
+                if first_row is None or first_column is None:
+                    continue
+                column_path_ids = {
+                    face: index
+                    for index, path in enumerate(column_paths)
+                    for face in path
+                }
+                row_path_ids = {
+                    face: index
+                    for index, path in enumerate(row_paths)
+                    for face in path
+                }
+                column_order = {
+                    column_path_ids[face]: index
+                    for index, face in enumerate(first_row)
+                }
+                row_order = {
+                    row_path_ids[face]: index
+                    for index, face in enumerate(first_column)
+                }
+                positions = {
+                    face: (row_order[row_ids[face]], column_order[column_ids[face]])
+                    for face in component
+                }
+                faces_at = {
+                    position: face for face, position in positions.items()
+                }
+                if len(faces_at) != len(component):
+                    continue
+                if any(
+                    any(neighbor not in component for neighbor in vert.link_faces)
+                    for face in component
+                    for vert in face.verts
+                ):
+                    continue
+                valid_grids.append({
+                    "faces": component,
+                    "rows": rows,
+                    "columns": columns,
+                    "positions": positions,
+                    "faces_at": faces_at,
+                })
+
+            def uv_edge_values(face, edge, layer):
+                for loop in face.loops:
+                    if loop.edge == edge:
+                        next_loop = loop.link_loop_next
+                        return {
+                            loop.vert: loop[layer].uv.copy(),
+                            next_loop.vert: next_loop[layer].uv.copy(),
+                        }
+                return None
+
+            def uv_is_continuous(edge, face_a, face_b):
+                for layer in uv_layers:
+                    values_a = uv_edge_values(face_a, edge, layer)
+                    values_b = uv_edge_values(face_b, edge, layer)
+                    if values_a is None or values_b is None:
+                        return False
+                    for vert in edge.verts:
+                        if (values_a[vert] - values_b[vert]).length_squared > 1e-10:
+                            return False
+                return True
+
+            def edge_can_merge(edge, face_a, face_b):
+                return (
+                    not edge.seam
+                    and face_a.material_index == face_b.material_index
+                    and face_a.smooth == face_b.smooth
+                    and uv_is_continuous(edge, face_a, face_b)
+                )
+
+            def face_corner_candidates(face, row, column):
+                loops = list(face.loops)
+                canonical = [
+                    (row, column),
+                    (row, column + 1),
+                    (row + 1, column + 1),
+                    (row + 1, column),
+                ]
+                candidates = []
+                for orientation, base in (
+                    (1, canonical),
+                    (-1, [canonical[0], canonical[3], canonical[2], canonical[1]]),
+                ):
+                    for shift in range(4):
+                        coordinates = [base[(index + shift) % 4] for index in range(4)]
+                        valid = True
+                        for index, loop in enumerate(loops):
+                            start = coordinates[index]
+                            end = coordinates[(index + 1) % 4]
+                            if loop.edge in long_edges[face]:
+                                valid &= start[0] == end[0] and abs(start[1] - end[1]) == 1
+                            else:
+                                valid &= start[1] == end[1] and abs(start[0] - end[0]) == 1
+                        if valid:
+                            candidates.append((
+                                {loop.vert: coordinates[index] for index, loop in enumerate(loops)},
+                                orientation,
+                            ))
+                return candidates
+
+            def grid_vertex_map(grid):
+                component = grid["faces"]
+                positions = grid["positions"]
+                seed = next(iter(component))
+                row, column = positions[seed]
+                seed_candidates = face_corner_candidates(seed, row, column)
+                if not seed_candidates:
+                    return None
+                for seed_mapping, orientation in seed_candidates:
+                    mappings = {seed: seed_mapping}
+                    stack = [seed]
+                    failed = False
+                    while stack and not failed:
+                        face = stack.pop()
+                        for neighbor in grid_adjacency[face] & component:
+                            edge = grid_edge_by_pair[frozenset((face, neighbor))]
+                            if neighbor in mappings:
+                                if any(mappings[face][vert] != mappings[neighbor][vert]
+                                       for vert in edge.verts):
+                                    failed = True
+                                    break
+                                continue
+                            row, column = positions[neighbor]
+                            candidates = [
+                                mapping
+                                for mapping, candidate_orientation
+                                in face_corner_candidates(neighbor, row, column)
+                                if candidate_orientation == orientation
+                                and all(mapping[vert] == mappings[face][vert]
+                                        for vert in edge.verts)
+                            ]
+                            if len(candidates) != 1:
+                                failed = True
+                                break
+                            mappings[neighbor] = candidates[0]
+                            stack.append(neighbor)
+                    if failed or len(mappings) != len(component):
+                        continue
+
+                    lattice = {}
+                    vertex_coordinates = {}
+                    for mapping in mappings.values():
+                        for vert, coordinate in mapping.items():
+                            if (vert in vertex_coordinates
+                                    and vertex_coordinates[vert] != coordinate):
+                                failed = True
+                                break
+                            if coordinate in lattice and lattice[coordinate] != vert:
+                                failed = True
+                                break
+                            vertex_coordinates[vert] = coordinate
+                            lattice[coordinate] = vert
+                        if failed:
+                            break
+                    if (not failed
+                            and len(lattice)
+                            == (grid["rows"] + 1) * (grid["columns"] + 1)):
+                        return lattice, orientation
+                return None
+
+            width_merges = 0
+            length_merges = 0
+            simplified = False
+            for grid in valid_grids:
+                rows = grid["rows"]
+                columns = grid["columns"]
+                faces_at = grid["faces_at"]
+                mapped = grid_vertex_map(grid)
+                if mapped is None:
+                    continue
+                lattice, orientation = mapped
+
+                merge_width = {}
+                for boundary in range(1, rows):
+                    allowed = True
+                    for column in range(columns):
+                        face_a = faces_at[(boundary - 1, column)]
+                        face_b = faces_at[(boundary, column)]
+                        edge = grid_edge_by_pair[frozenset((face_a, face_b))]
+                        normal_a = (normal_matrix @ face_a.normal).normalized()
+                        normal_b = (normal_matrix @ face_b.normal).normalized()
+                        angle = math.degrees(normal_a.angle(normal_b))
+                        if (edge not in long_edges[face_a]
+                                or not edge_can_merge(edge, face_a, face_b)
+                                or angle > max_width_angle):
+                            allowed = False
+                            break
+                    merge_width[boundary] = allowed
+
+                merge_length = {}
+                for boundary in range(1, columns):
+                    merge_length[boundary] = all(
+                        (
+                            (edge := grid_edge_by_pair[frozenset((
+                                faces_at[(row, boundary - 1)],
+                                faces_at[(row, boundary)],
+                            ))]) in short_edges[faces_at[(row, boundary - 1)]]
+                            and edge_can_merge(
+                                edge,
+                                faces_at[(row, boundary - 1)],
+                                faces_at[(row, boundary)],
+                            )
+                        )
+                        for row in range(rows)
+                    )
+
+                row_spans = []
+                start = 0
+                for boundary in range(1, rows):
+                    if not merge_width[boundary]:
+                        row_spans.append((start, boundary))
+                        start = boundary
+                row_spans.append((start, rows))
+
+                column_spans = []
+                start = 0
+                for boundary in range(1, columns):
+                    candidate_length = max(
+                        sum(face_lengths[faces_at[(row, column)]]
+                            for column in range(start, boundary + 1))
+                        for row in range(rows)
+                    )
+                    if (not merge_length[boundary]
+                            or candidate_length > max_strip_length):
+                        column_spans.append((start, boundary))
+                        start = boundary
+                column_spans.append((start, columns))
+
+                width_merges += (rows - len(row_spans)) * columns
+                length_merges += (columns - len(column_spans)) * rows
+                if len(row_spans) * len(column_spans) == len(grid["faces"]):
+                    continue
+
+                new_faces = []
+                for row_start, row_end in row_spans:
+                    for column_start, column_end in column_spans:
+                        corner_coordinates = [
+                            (row_start, column_start),
+                            (row_start, column_end),
+                            (row_end, column_end),
+                            (row_end, column_start),
+                        ]
+                        source_cells = [
+                            (row_start, column_start),
+                            (row_start, column_end - 1),
+                            (row_end - 1, column_end - 1),
+                            (row_end - 1, column_start),
+                        ]
+                        if orientation < 0:
+                            corner_coordinates = [
+                                corner_coordinates[index] for index in (0, 3, 2, 1)
+                            ]
+                            source_cells = [source_cells[index] for index in (0, 3, 2, 1)]
+                        vertices = [lattice[coordinate] for coordinate in corner_coordinates]
+                        template = faces_at[(row_start, column_start)]
+                        corner_uvs = {}
+                        for vert, cell in zip(vertices, source_cells):
+                            source_face = faces_at[cell]
+                            corner_uvs[vert] = {}
+                            for layer in uv_layers:
+                                source_loop = next(
+                                    loop for loop in source_face.loops if loop.vert == vert
+                                )
+                                corner_uvs[vert][layer] = source_loop[layer].uv.copy()
+                        new_faces.append((
+                            vertices,
+                            template.material_index,
+                            template.smooth,
+                            corner_uvs,
+                        ))
+
+                old_faces = list(grid["faces"])
+                old_edges = {edge for face in old_faces for edge in face.edges}
+                old_verts = {vert for face in old_faces for vert in face.verts}
+                bmesh.ops.delete(bm, geom=old_faces, context='FACES_ONLY')
+                for vertices, material_index, smooth, corner_uvs in new_faces:
+                    face = bm.faces.new(vertices)
+                    face.material_index = material_index
+                    face.smooth = smooth
+                    for loop in face.loops:
+                        for layer in uv_layers:
+                            loop[layer].uv = corner_uvs[loop.vert][layer]
+
+                loose_edges = [
+                    edge for edge in old_edges
+                    if edge.is_valid and not edge.link_faces
+                ]
+                if loose_edges:
+                    bmesh.ops.delete(bm, geom=loose_edges, context='EDGES')
+                loose_verts = [
+                    vert for vert in old_verts
+                    if vert.is_valid and not vert.link_edges and not vert.link_faces
+                ]
+                if loose_verts:
+                    bmesh.ops.delete(bm, geom=loose_verts, context='VERTS')
+                simplified = True
+
+            if not simplified:
+                return 0, 0
+
+            bm.normal_update()
+            if obj.data.users > 1:
+                obj.data = obj.data.copy()
+            bm.to_mesh(obj.data)
+            obj.data.update()
+            return width_merges, length_merges
+        finally:
+            bm.free()
+
     def fit_clothes(self):
         body = self.get_body_mesh()
         select_object(body)
@@ -2017,7 +2524,7 @@ class DazOptimizer:
         tex_dir = self.textures_dir()
         #if os.path.exists(tex_dir):
         #    shutil.rmtree(tex_dir)
-        bpy.ops.daz.save_local_textures()
+        bpy.ops.daz.save_local_textures(useAllMeshes=True)
 
     def select_gp(self):
         mesh = DazOptimizer.get_mesh_by_name('GoldenPalace_G9 Mesh')
@@ -3317,6 +3824,53 @@ class DazOptimizer:
                 reorient(o)
             children.extend(o.children)
 
+    def blenderify_rig(self):
+        body_rig = self.get_body_rig()
+        if body_rig is None or body_rig.type != 'ARMATURE':
+            raise RuntimeError("The main body rig is missing or is not an armature")
+        with open(get_resource_path("bone_connections.json", "boneh"), 'r') as f:
+            forced_connections = set(json.load(f))
+
+        select_object(body_rig)
+        bpy.ops.object.mode_set(mode='EDIT')
+        connections = {
+            bone.name: bone.children[0].name
+            for bone in body_rig.data.edit_bones
+            if len(bone.children) == 1
+        }
+        for child_bone in body_rig.data.edit_bones:
+            if child_bone.name in forced_connections and child_bone.parent is not None:
+                connections[child_bone.parent.name] = child_bone.name
+
+        bone_changes = list(connections.items())
+        for bone_name, child_name in bone_changes:
+            bone = body_rig.data.edit_bones[bone_name]
+            child_bone = body_rig.data.edit_bones[child_name]
+            bone.tail = child_bone.head.copy()
+            child_bone.use_connect = True
+        bpy.ops.object.mode_set(mode='OBJECT')
+
+        synchronized_rigs = 0
+        for child in body_rig.children_recursive:
+            if child.type != 'ARMATURE':
+                continue
+            select_object(child)
+            bpy.ops.object.mode_set(mode='EDIT')
+            edit_bones = child.data.edit_bones
+            changed = False
+            for bone_name, child_name in bone_changes:
+                bone = edit_bones.get(bone_name)
+                child_bone = edit_bones.get(child_name)
+                if (bone is None or child_bone is None or child_bone.parent != bone):
+                    continue
+                bone.tail = child_bone.head.copy()
+                child_bone.use_connect = True
+                changed = True
+            bpy.ops.object.mode_set(mode='OBJECT')
+            if changed:
+                synchronized_rigs += 1
+        return len(bone_changes), synchronized_rigs
+
     def add_ue5_ik_bones(self):
         rig = self.get_body_rig()
         select_object(rig)
@@ -3579,7 +4133,7 @@ class DazOptimizer:
                                  prioritize_active_color=False,
                                  use_subsurf=False,
                                  use_mesh_edges=False,
-                                 use_tspace=False,
+                                 use_tspace=True,
                                  use_triangles=False,
                                  use_custom_props=False,
                                  add_leaf_bones=False,
