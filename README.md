@@ -68,6 +68,17 @@ Optional GPU baking:
 
 ## Installation
 
+### Recommended: download the ready-to-install ZIP
+
+A ready-to-install add-on ZIP is available on [Gumroad](https://pantydragon.gumroad.com/l/cksaa). This is the simplest installation method and includes the add-on resources, so users do not need to manually copy the repository or set up individual folders.
+
+1. Download the ZIP from the Gumroad page.
+2. In Blender, open **Edit > Preferences > Add-ons**.
+3. Select **Install from Disk** and choose the downloaded ZIP.
+4. Enable **Object: Daz Optimizer** in the add-on list.
+
+Do not extract the ZIP into Blender's add-on directory before installing it through Blender. If using the source repository instead, follow the manual installation steps below.
+
 ### 1. Install and configure DAZ/Diffeomorphic
 
 1. Install DAZ Studio and download your character and its required assets.
