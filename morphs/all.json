@@ -960,6 +960,414 @@
         }
       },
       "unisex": {
+        "FACSDetails_facs_bs_BIU_BOULeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_BIU_BOULeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_BIU_BOURight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_BIU_BOURight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_BrowDownLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_BrowDownLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_BrowDownRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_BrowDownRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_BrowInnerUpLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_BrowInnerUpLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_BrowInnerUpRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_BrowInnerUpRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_BrowOuterUpLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_BrowOuterUpLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_BrowOuterUpRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_BrowOuterUpRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_BrowSqueezeLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_BrowSqueezeLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_BrowSqueezeRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_BrowSqueezeRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_CheekSquintLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_CheekSquintLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_CheekSquintRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_CheekSquintRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_EyeSquintLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_EyeSquintLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_EyeSquintRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_EyeSquintRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_JawChinCompression_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_JawChinCompression_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_MouthFrownLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_MouthFrownLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_MouthFrownRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_MouthFrownRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_MouthPurseLowerLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_MouthPurseLowerLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_MouthPurseLowerRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_MouthPurseLowerRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_MouthPurseUpperLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_MouthPurseUpperLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_MouthPurseUpperRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_MouthPurseUpperRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_MouthShrugLowerLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_MouthShrugLowerLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_MouthShrugLowerRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_MouthShrugLowerRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_NoseSneerLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_NoseSneerLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_NoseSneerRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_NoseSneerRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_NoseSneerUpperLeft_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_NoseSneerUpperLeft_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "FACSDetails_facs_bs_NoseSneerUpperRight_HD2": {
+          "category": "FACSDET",
+          "name": "FACSDetails_facs_bs_NoseSneerUpperRight_HD2",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_FACSDetailStrength": {
+          "category": "FACSDET",
+          "name": "FACS Detail Strength",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Afraid": {
+          "category": "FACSEXPR",
+          "name": "Afraid",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Angry": {
+          "category": "FACSEXPR",
+          "name": "Angry",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Bereft": {
+          "category": "FACSEXPR",
+          "name": "Bereft",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Bored": {
+          "category": "FACSEXPR",
+          "name": "Bored",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Concentrate": {
+          "category": "FACSEXPR",
+          "name": "Concentrate",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Confident": {
+          "category": "FACSEXPR",
+          "name": "Confident",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Confused": {
+          "category": "FACSEXPR",
+          "name": "Confused",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Contempt": {
+          "category": "FACSEXPR",
+          "name": "Contempt",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Desire": {
+          "category": "FACSEXPR",
+          "name": "Desire",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Disgust": {
+          "category": "FACSEXPR",
+          "name": "Disgust",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Drunk": {
+          "category": "FACSEXPR",
+          "name": "Drunk",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Excitement": {
+          "category": "FACSEXPR",
+          "name": "Excitement",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Fear": {
+          "category": "FACSEXPR",
+          "name": "Fear",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Fierce": {
+          "category": "FACSEXPR",
+          "name": "Fierce",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Flirting": {
+          "category": "FACSEXPR",
+          "name": "Flirting",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Frown": {
+          "category": "FACSEXPR",
+          "name": "Frown",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Glare": {
+          "category": "FACSEXPR",
+          "name": "Glare",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Happy": {
+          "category": "FACSEXPR",
+          "name": "Happy",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Ignore": {
+          "category": "FACSEXPR",
+          "name": "Ignore",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Ill": {
+          "category": "FACSEXPR",
+          "name": "Ill",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Incredulous": {
+          "category": "FACSEXPR",
+          "name": "Incredulous",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Irritated": {
+          "category": "FACSEXPR",
+          "name": "Irritated",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Pain": {
+          "category": "FACSEXPR",
+          "name": "Pain",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Pleased": {
+          "category": "FACSEXPR",
+          "name": "Pleased",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Pouty": {
+          "category": "FACSEXPR",
+          "name": "Pouty",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Rage": {
+          "category": "FACSEXPR",
+          "name": "Rage",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Sad": {
+          "category": "FACSEXPR",
+          "name": "Sad",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Sarcastic": {
+          "category": "FACSEXPR",
+          "name": "Sarcastic",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Scream": {
+          "category": "FACSEXPR",
+          "name": "Scream",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Serious": {
+          "category": "FACSEXPR",
+          "name": "Serious",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Shock": {
+          "category": "FACSEXPR",
+          "name": "Shock",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Silly": {
+          "category": "FACSEXPR",
+          "name": "Silly",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_SmileFullFace": {
+          "category": "FACSEXPR",
+          "name": "Smile Full Face",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_SmileOpenFullFace": {
+          "category": "FACSEXPR",
+          "name": "Smile Open Full Face",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Snarl": {
+          "category": "FACSEXPR",
+          "name": "Snarl",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Surprised": {
+          "category": "FACSEXPR",
+          "name": "Surprised",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Suspicious": {
+          "category": "FACSEXPR",
+          "name": "Suspicious",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Tired": {
+          "category": "FACSEXPR",
+          "name": "Tired",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Triumph": {
+          "category": "FACSEXPR",
+          "name": "Triumph",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
+        "facs_ctrl_Wink": {
+          "category": "FACSEXPR",
+          "name": "Wink",
+          "figure": "ANY",
+          "profile": "FULL"
+        },
         "facs_cbs_JawOpen": {
           "category": "FACS",
           "name": "",
@@ -3363,7 +3771,11 @@
       }
     }
   },
-  "/data/meipex/goldenpalace_genitalia_g9/g9goldenpalace_graft": {
+  "GoldenPalace_G9": {
+    "morph_dirs": [
+      "data\\Meipex\\GoldenPalace_Genitalia_G9\\G9GoldenPalace_Graft",
+      "data\\Meipex\\GoldenPalace_Genitalia_G9\\G9GoldenPalace_Graft_pb2"
+    ],
     "shapes": {
       "female": {
         "GP_MonsVeneris_Front-Back1": {

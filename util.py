@@ -1418,9 +1418,16 @@ def get_daz_content_dirs():
 
 def obj_daz_dir(obj):
     daz_url: str = obj.daz_importer.DazUrl
-    daz_path = daz_url.rsplit('#', maxsplit=1)[0]
+    daz_path, tag = daz_url.rsplit('#', maxsplit=1)
     daz_dir = os.path.dirname(daz_path)
-    return daz_dir
+    return daz_dir, tag
+
+def join_relative(*parts):
+    parts = list(parts)
+    for i in range(1, len(parts)):
+        if parts[i].startswith("/") or parts[i].startswith("\\"):
+            parts[i] = parts[i][1:]
+    return os.path.join(*parts)
 
 def bind_to_objects(body_obj, clothes_objs=None, name=None):
     return [(bind_surf_deform(body_obj, o, name=name), o) for o in clothes_objs]

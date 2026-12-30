@@ -812,6 +812,16 @@ Custom rig JSON and `.npy` weight files are stored below `rigs/`. The fingerprin
 
 Use **Save custom rig** while the mesh/armature is active, select bones in Edit Mode, and the add-on will serialize them under the detected fingerprint.
 
+## Building a release ZIP
+
+Developers and maintainers can run `build_zip.bat` from the add-on directory on Windows. It creates a clean:
+
+```text
+<Blender scripts/addons>/DazOptim.zip
+```
+
+The ZIP contains a top-level `DazOptim` folder for direct Blender installation and excludes source-control, IDE, cache, build, and debug files such as `.git`, `.idea`, `__pycache__`, `devtools`, `*.pyc`, `before.json`, `after.json`, `unified.json`, and existing ZIP files.
+
 ## Troubleshooting
 
 ### A DazOptim button is unavailable

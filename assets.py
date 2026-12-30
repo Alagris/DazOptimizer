@@ -651,10 +651,17 @@ class MorphsStore:
         }
         self.CAT_SETS = {
             'BODY': {'BREAST', 'HEAD', 'ARMS', 'LEGS', 'BODY', 'ASS', 'GENITALS', 'SPECIAL'},
-            'FACS': {'FACS', 'FACSDET', 'FACSEXPR'},
+            'FACS': {'FACS'},
+            'FACS_EXPR': {'FACS', 'FACSDET', 'FACSEXPR'},
+            'FACSDET': {'FACSDET'},
+            'FACSEXPR': {'FACSEXPR'},
+            'FACS_DET_EXPR': {'FACS', 'FACSDET', 'FACSEXPR'},
             'GENITALS': {'GENITALS'},
             'FACS_GENITALS': {'FACS', 'FACSDET', 'FACSEXPR', 'GENITALS'},
             'FACS_GENITALS_SPECIAL': {'FACS', 'FACSDET', 'FACSEXPR', 'GENITALS', 'SPECIAL'},
+            'FACS_EXPRESSIONS_GENITALS_SPECIAL': {'FACS', 'FACSEXPR', 'GENITALS', 'SPECIAL', 'VISEMES', 'EXPRESSIONS'},
+            'FACS_EXPRESSIONS_DET_GENITALS_SPECIAL': {'FACS', 'FACSDET', 'FACSEXPR', 'GENITALS', 'SPECIAL',
+                                                          'VISEMES', 'EXPRESSIONS'},
             'FACS_SPECIAL': {'FACS', 'FACSDET', 'FACSEXPR', 'SPECIAL'},
             'JCM': {'JCM'},
             'SPECIAL': {'SPECIAL'},
@@ -664,11 +671,13 @@ class MorphsStore:
         self.profile = 10
         self.file_name = ''
         self.morphs: {str: {str: Morph}} = {}
+        self.morph_dirs: {str: [str]} = {}
         self.GENERATE_MORPHS_FOR_CLOTHES = True
         self.GENERATE_MORPHS_FOR_HAIR = True
 
     def clear(self):
         self.morphs.clear()
+        self.file_name = ''
 
     def load_current(self):
         self.load_file(bpy.context.scene.morphs_file)
@@ -708,6 +717,9 @@ class MorphsStore:
                 daz_path = daz_path.lower()
                 morphs_for_daz_path = self.morphs[daz_path] = {}
                 shapes = j['shapes']
+                morph_dirs = j.get('morph_dirs')
+                if morph_dirs is not None:
+                    self.morph_dirs[daz_path] = morph_dirs
                 female = shapes.get('female', {})
                 process_gender(morphs_for_daz_path, female, False, True)
                 male = shapes.get('male', {})
@@ -734,13 +746,43 @@ class MorphsStore:
                     continue
                 if is_cum(obj):
                     continue
-                daz_dir = util.obj_daz_dir(obj).lower()
-                morphs_for_daz_obj: {str: Morph} = self.morphs.get(daz_dir)
+                morphs_for_daz_obj: {str: Morph} = self.lookup(obj)[0]
                 if morphs_for_daz_obj is not None:
                     for morph in morphs_for_daz_obj.values():
                         if morph.check(is_fem, figure, categories_to_include, profiles_to_include):
                             shape_keys[morph.shape_key] = morph
         return shape_keys
+
+    def lookup(self, obj) -> ({str: Morph}, str):
+        daz_dir, tag = util.obj_daz_dir(obj)
+        morphs_for_daz_obj = self.morphs.get(daz_dir.lower())
+        if morphs_for_daz_obj is None:
+            morphs_for_daz_obj = self.morphs.get(tag.lower())
+        return morphs_for_daz_obj, tag
+
+    def resolve_morphs_directories(self, obj, content_dirs) -> [(str, str)]:
+        daz_dir, tag = util.obj_daz_dir(obj)
+        morphs_for_daz_obj = self.morphs.get(daz_dir.lower())
+        if morphs_for_daz_obj is None:
+            morphs_for_daz_obj = self.morphs.get(tag.lower())
+            morphs_dirs = self.morph_dirs.get(tag.lower())
+        else:
+            morphs_dirs = self.morph_dirs.get(daz_dir.lower())
+        dirs = []
+        if daz_dir:
+            for contentDir in content_dirs:
+                morphs_dir_path = util.join_relative(contentDir, daz_dir, "Morphs")
+                if os.path.isdir(morphs_dir_path):
+                    dirs.append((morphs_dir_path, contentDir))
+        if len(dirs) == 0 and morphs_dirs is not None:
+            for morphs_dir in morphs_dirs:
+                for contentDir in content_dirs:
+                    morphs_dir_path = util.join_relative(contentDir, morphs_dir, "Morphs")
+                    if os.path.isdir(morphs_dir_path):
+                        dirs.append((morphs_dir_path, contentDir))
+                if len(dirs) != 0:
+                    break
+        return dirs
 
     def make_fav_morphs_list(self, fav_morphs_path, categories_to_include: {str}, profiles_to_include: int,
                              load_all_conflicting_morphs=True):
@@ -764,38 +806,37 @@ class MorphsStore:
                 continue
             if is_cum(obj):
                 continue
-            daz_dir = util.obj_daz_dir(obj)
+            morph_dirs = self.resolve_morphs_directories(obj, content_dirs)
             collected_shape_keys = {}
-            for contentDir in content_dirs:
-                morphs_dir_path = contentDir + daz_dir + "/Morphs"
-                if os.path.isdir(morphs_dir_path):
-                    for root, dirs, files in os.walk(morphs_dir_path):
-                        for file in files:
-                            m = morph_prefixes_regex.match(file)
-                            if m:
-                                prefix = m.group(1)
-                                shape_key_name = m.group(2)
-                                meta: Morph = shape_keys.get(shape_key_name)
-                                if meta is not None:
-                                    if load_all_conflicting_morphs and prefix is not None:
-                                        shape_key_name = prefix + shape_key_name
-                                    collected_shape_key = collected_shape_keys.get(shape_key_name)
-                                    try:
-                                        priority = morph_prefixes.index(prefix)
-                                    except ValueError:
-                                        priority = -1
-                                    if collected_shape_key is None:
-                                        collected_shape_key = collected_shape_keys[shape_key_name] = {}
-                                    elif priority > collected_shape_key['priority']:
-                                        pass
-                                    else:
-                                        continue
-                                    filepath = os.path.join(root, file)
-                                    filepath = os.path.relpath(filepath, contentDir)
-                                    filepath = filepath.replace("\\", "/")
-                                    collected_shape_key['priority'] = priority
-                                    collected_shape_key['filepath'] = filepath
-                                    collected_shape_key['meta'] = meta
+            for morph_dir, contentDir in morph_dirs:
+                morphs_dir_path = morph_dir
+                for root, dirs, files in os.walk(morphs_dir_path):
+                    for file in files:
+                        m = morph_prefixes_regex.match(file)
+                        if m:
+                            prefix = m.group(1)
+                            shape_key_name = m.group(2)
+                            meta: Morph = shape_keys.get(shape_key_name)
+                            if meta is not None:
+                                if load_all_conflicting_morphs and prefix is not None:
+                                    shape_key_name = prefix + shape_key_name
+                                collected_shape_key = collected_shape_keys.get(shape_key_name)
+                                try:
+                                    priority = morph_prefixes.index(prefix)
+                                except ValueError:
+                                    priority = -1
+                                if collected_shape_key is None:
+                                    collected_shape_key = collected_shape_keys[shape_key_name] = {}
+                                elif priority > collected_shape_key['priority']:
+                                    pass
+                                else:
+                                    continue
+                                filepath = os.path.join(root, file)
+                                filepath = os.path.relpath(filepath, contentDir)
+                                filepath = filepath.replace("\\", "/")
+                                collected_shape_key['priority'] = priority
+                                collected_shape_key['filepath'] = filepath
+                                collected_shape_key['meta'] = meta
             if len(collected_shape_keys) > 0:
                 morphs_dict = {}
                 mesh = obj.data
