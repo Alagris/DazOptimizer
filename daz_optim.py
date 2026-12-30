@@ -1620,7 +1620,7 @@ class DazOptimizer:
         rig = self.get_body_rig()
         facs_regex = re.compile('.*_((facs|head|body)_(c?bs)_.+)')
         ugly_hex_regex = re.compile('(.*)-0x[a-f0-9]+')
-        data_path_regex = re.compile('key_blocks\["(.*)"\].value')
+        data_path_regex = re.compile(r'key_blocks\["(.*)"\].value')
         body_drivers = {}
         if body.data.shape_keys is not None:
             for fcurve in body.data.shape_keys.animation_data.drivers:
@@ -2542,6 +2542,7 @@ class DazOptimizer:
 
 
     def save_textures(self):
+        bpy.ops.object.mode_set(mode='OBJECT')
         BODY_M = self.get_body_mesh()
         bpy.ops.object.select_all(action='DESELECT')
         BODY_M.select_set(True)

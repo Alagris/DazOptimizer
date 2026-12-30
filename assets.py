@@ -662,9 +662,12 @@ class MorphsStore:
             'FACS_EXPRESSIONS_GENITALS_SPECIAL': {'FACS', 'FACSEXPR', 'GENITALS', 'SPECIAL', 'VISEMES', 'EXPRESSIONS'},
             'FACS_EXPRESSIONS_DET_GENITALS_SPECIAL': {'FACS', 'FACSDET', 'FACSEXPR', 'GENITALS', 'SPECIAL',
                                                           'VISEMES', 'EXPRESSIONS'},
+            'FACS_EXPRESSIONS_DET_GENITALS_SPECIAL_BREAST': {'FACS', 'FACSDET', 'FACSEXPR', 'GENITALS', 'SPECIAL', 'BREAST',
+                                                          'VISEMES', 'EXPRESSIONS'},
             'FACS_SPECIAL': {'FACS', 'FACSDET', 'FACSEXPR', 'SPECIAL'},
             'JCM': {'JCM'},
             'SPECIAL': {'SPECIAL'},
+            'SPECIAL_BREAST': {'SPECIAL', 'BREAST'},
             'ALL': None,
         }
 
@@ -791,7 +794,7 @@ class MorphsStore:
         content_dirs = util.get_daz_content_dirs()
         content_dirs = [d[:-1] if d.endswith("/") or d.endswith("\\") else d for d in content_dirs]
         morph_prefixes = constants.get_allowed_morph_prefixes()
-        morph_prefixes_regex = re.compile(r"(" + "|".join(morph_prefixes) + ")?(.+)\.dsf")
+        morph_prefixes_regex = re.compile(r"(" + "|".join(morph_prefixes) + ")?(.+)[.]dsf")
         shape_keys = self.collect_fav_shape_keys(categories_to_include, profiles_to_include)
         fav_morphs = {
             "filetype": "favo_morphs",
