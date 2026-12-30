@@ -3214,6 +3214,7 @@ class DazOptimizer:
         tentacle_bones = [bone.name for bone in gp_rig.data.bones if 'tentacle' in bone.name.lower()]
         select_object(gp_mesh)
         bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.mesh.select_mode(type='EDGE')
         bpy.context.scene.tool_settings.use_uv_select_sync = False
         bpy.ops.uv.select_all(action='DESELECT')
         bpy.ops.mesh.select_all(action='DESELECT')
@@ -3246,6 +3247,7 @@ class DazOptimizer:
         apply_vertex_group_weights(gp_mesh.vertex_groups['vagina'], vagina_weights)
         select_object(gp_mesh)
         bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.mesh.select_mode(type='EDGE')
         bpy.ops.mesh.dissolve_edges()
         for bone_name in tentacle_bones:
             vg = gp_mesh.vertex_groups.get(bone_name)

@@ -1592,17 +1592,31 @@ def iterate_edge_loop(start_edge, start_vert=None):
 def iterate_edge_loop_over_allowed_verts(start_edge, allowed_verts: np.ndarray):
     current_edge = start_edge
     current_vert = current_edge.verts[0]
+    visited_edges = {start_edge}
+    visited_verts = {current_vert}
     while allowed_verts[current_vert.index]:
         if len(current_vert.link_edges) != 4:
             return
+        candidates = []
         for next_edge in current_vert.link_edges:
-            if not do_edges_share_a_face(current_edge, next_edge):
-                yield next_edge
-                current_edge = next_edge
-                current_vert = current_edge.verts[1] if current_edge.verts[0] == current_vert else current_edge.verts[0]
-                break
-        if current_edge == start_edge:
+            if next_edge == current_edge or do_edges_share_a_face(current_edge, next_edge):
+                continue
+            next_vert = next_edge.verts[1] if next_edge.verts[0] == current_vert else next_edge.verts[0]
+            if allowed_verts[next_vert.index]:
+                candidates.append((next_edge, next_vert))
+        if len(candidates) != 1:
             return
+        next_edge, next_vert = candidates[0]
+        if next_edge == start_edge:
+            yield next_edge
+            return
+        if next_edge in visited_edges or next_vert in visited_verts:
+            return
+        yield next_edge
+        visited_edges.add(next_edge)
+        visited_verts.add(next_vert)
+        current_edge = next_edge
+        current_vert = next_vert
 
 def get_last_vert_of_edge_loop(edge_loop, start_vert=None):
     current_edge = edge_loop[-1]
