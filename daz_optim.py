@@ -2770,6 +2770,11 @@ class DazOptimizer:
     def make_single_material(self):
         body_m = self.select_body()
         exceptions = ["Facial hair", TRANSPARENT_TOON_EYEBROWS_MAT_NAME, TRANSPARENT_TOON_EYELASHES_MAT_NAME]
+        eye_moisture_pattern = re.compile(r'[Ee]ye.*[Mm]oisture.*')
+        exceptions.extend(
+            slot.name for slot in body_m.material_slots
+            if eye_moisture_pattern.fullmatch(slot.name) is not None
+        )
         mat = NodesUtils.remove_all_mats(body_m, "UnifiedSkin", excpt=exceptions)
         filepaths = {}
         for channel in ['Base Color', 'Roughness', 'Normal']:

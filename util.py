@@ -791,12 +791,11 @@ class NodesUtils:
                 bpy.ops.object.material_slot_move(direction='UP')
         if excpt is None:
             excpt = []
-        mat_count = len(mesh_object.material_slots)
         for mat_name in mat_names:
-            if mat_names in excpt:
+            if mat_name in excpt:
                 mat = mesh_object.material_slots[mat_name]
                 mesh_object.active_material_index = mat.slot_index
-                for _ in range(mat_count-mat.slot_index-1):
+                for _ in range(len(mesh_object.material_slots) - mat.slot_index - 1):
                     bpy.ops.object.material_slot_move(direction='DOWN')
         for mat_name in mat_names:
             if mat_name not in excpt:
