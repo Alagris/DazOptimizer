@@ -1275,6 +1275,7 @@ class DazOptimizer:
                 fp = fp[0]
             if isinstance(fp, bpy.types.Image):
                 fp = bpy.path.abspath(fp.filepath)
+                print("Opening ", fp)
             if not isinstance(fp, str) or len(fp)==0:
                 raise Exception(str(fp)+" is not string")
             print("Reading ", fp, end='', flush=True)
@@ -1284,10 +1285,27 @@ class DazOptimizer:
                 tile = tile.resize(resize)
                 print("Resized to ", tile.size, " ", tile.format)
             tile = np.array(tile)
+            print("open_img:", map_type, tile.shape, tile.dtype)
             if map_type == "Roughness" and tile.ndim>2 and tile.shape[2]>1:
                 tile = np.average(tile, axis=2)
                 tile = tile.astype(np.uint8)
                 print("Converted to greyscale ", tile.shape, " ",tile.dtype)
+            elif map_type == "Normal" and tile.ndim > 2 and tile.shape[2] == 4:
+                alpha = tile[:, :, 3]
+                integer_image = np.issubdtype(tile.dtype, np.integer)
+                if integer_image:
+                    alpha = alpha.astype(np.float32) / np.iinfo(tile.dtype).max
+                    neutral = np.array([128, 128, 255], dtype=np.float32)
+                else:
+                    alpha = alpha.astype(np.float32)
+                    neutral = np.array([0.5, 0.5, 1.0], dtype=np.float32)
+                tile = tile[:, :, :3].astype(np.float32) * alpha[:, :, None]
+                tile += neutral * (1.0 - alpha[:, :, None])
+                if integer_image:
+                    tile = np.rint(tile).astype(np.uint8)
+                else:
+                    tile = tile.astype(np.float32)
+                print("Blended normal-map alpha against neutral blue ", tile.shape, " ",tile.dtype)
 
             return tile
 

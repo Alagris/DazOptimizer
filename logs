@@ -1,0 +1,331 @@
+{
+  "Fingernails": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\baked\\Fingernails-3_Mix.002 Result.png (1024, 1024, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - fingersS.png (1024, 1024, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - fingersN.png (1024, 1024, 4)"
+    ]
+  },
+  "Legs": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\baked\\Legs-3_Mix.002 Result.png (4096, 4096, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - LegsR.png (4096, 4096, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - LegsN.png (4096, 4096, 4)"
+    ]
+  },
+  "Mouth Cavity": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\baked\\Mouth Cavity-3_Mix.002 Result.png (4096, 4096, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - HeadB.png (4096, 4096, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - HeadN.png (4096, 4096, 4)"
+    ]
+  },
+  "Arms": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\baked\\Arms-3_Mix.002 Result.png (4096, 4096, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - ArmsR.png (4096, 4096, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - ArmsN.png (4096, 4096, 4)"
+    ]
+  },
+  "Head": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\baked\\Head-3_Mix.002 Result.png (4096, 4096, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - HeadR.png (4096, 4096, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - HeadN.png (4096, 4096, 4)"
+    ]
+  },
+  "Body": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\baked\\Body-3_Mix.002 Result.png (4096, 4096, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - BodyR.png (4096, 4096, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\Noki\\Noki Moonrise\\Moonrise - BodyN.png (4096, 4096, 4)"
+    ]
+  },
+  "GP_Torso": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\elf_mc_Base Color_gp_baked.png (4096, 4096, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\elf_mc_Roughness_gp_baked.png (4096, 4096, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\elf_mc_Normal_gp_baked.png (4096, 4096, 4)"
+    ]
+  },
+  "GP_Vagina": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\elf_mc_Base Color_gp_baked.png (4096, 4096, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\elf_mc_Roughness_gp_baked.png (4096, 4096, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\elf_mc_Normal_gp_baked.png (4096, 4096, 4)"
+    ]
+  },
+  "GP_Labia Minora": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\elf_mc_Base Color_gp_baked.png (4096, 4096, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\elf_mc_Roughness_gp_baked.png (4096, 4096, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\elf_mc_Normal_gp_baked.png (4096, 4096, 4)"
+    ]
+  },
+  "EyeMoisture Left": {
+    "Base Color": [],
+    "Roughness": [],
+    "Normal": []
+  },
+  "Eye Left": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\baked\\Eye Left_Mix.002 Result.png (4096, 4096, 4)"
+    ],
+    "Roughness": [],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\DAZ\\Characters\\Genesis9\\Base\\Eyes\\Split\\Genesis9_Eyes_Iris_04_NM.png (4096, 2048, 4)"
+    ]
+  },
+  "Mouth": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\baked\\Mouth_Mix.003 Result.png (4096, 4096, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\DAZ\\Characters\\Genesis9\\Base\\Genesis9_Mouth_R_1001.jpg (4096, 4096, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\DAZ\\Characters\\Genesis9\\Base\\Genesis9_Mouth_NM_1001.jpg (4096, 4096, 4)"
+    ]
+  },
+  "Teeth": {
+    "Base Color": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\baked\\Teeth_Mix.002 Result.png (4096, 4096, 4)"
+    ],
+    "Roughness": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\DAZ\\Characters\\Genesis9\\Base\\Genesis9_Mouth_R_1001.jpg (4096, 4096, 4)"
+    ],
+    "Normal": [
+      "C:\\Users\\oelko\\Documents\\Unity Projects\\NsfwGame\\ExternalAssets\\Daz\\MC\\textures\\original\\DAZ\\Characters\\Genesis9\\Base\\Genesis9_Mouth_NM_1001.jpg (4096, 4096, 4)"
+    ]
+  }
+}
+map_type= Base Color
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\baked\Head-3_Mix.002 Result.png of size  (4096, 4096)  and type  PNG
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\baked\Body-3_Mix.002 Result.png of size  (4096, 4096)  and type  PNG
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\baked\Arms-3_Mix.002 Result.png of size  (4096, 4096)  and type  PNG
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\baked\Legs-3_Mix.002 Result.png of size  (4096, 4096)  and type  PNG
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\baked\Mouth_Mix.003 Result.png of size  (4096, 4096)  and type  PNG
+Resized to  (1024, 1024)   None
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\baked\Eye Left_Mix.002 Result.png of size  (4096, 4096)  and type  PNG
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\baked\Fingernails-3_Mix.002 Result.png of size  (1024, 1024)  and type  PNG
+Resized to  (1024, 1024)   None
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\elf_mc_Base Color_gp_baked.png of size  (4096, 4096)  and type  PNG
+Resized to  (1024, 1024)   None
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (4581977, 3)
+new_img[y0:y1, x0:x1][mask]= (4581977, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (4509882, 3)
+new_img[y0:y1, x0:x1][mask]= (4509882, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (5828906, 3)
+new_img[y0:y1, x0:x1][mask]= (5828906, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (5812041, 3)
+new_img[y0:y1, x0:x1][mask]= (5812041, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (11737560, 3)
+new_img[y0:y1, x0:x1][mask]= (11737560, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (128767, 3)
+new_img[y0:y1, x0:x1][mask]= (128767, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (734277, 3)
+new_img[y0:y1, x0:x1][mask]= (734277, 3)
+Resizing  (8192, 8192, 3)  to  (4096, 4096, 3)
+packed.shape= (8192, 8192, 3)
+map_type= Roughness
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\Noki\Noki Moonrise\Moonrise - HeadR.png of size  (4096, 4096)  and type  PNG
+Converted to greyscale  (4096, 4096)   uint8
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\Noki\Noki Moonrise\Moonrise - BodyR.png of size  (4096, 4096)  and type  PNG
+Converted to greyscale  (4096, 4096)   uint8
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\Noki\Noki Moonrise\Moonrise - ArmsR.png of size  (4096, 4096)  and type  PNG
+Converted to greyscale  (4096, 4096)   uint8
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\Noki\Noki Moonrise\Moonrise - LegsR.png of size  (4096, 4096)  and type  PNG
+Converted to greyscale  (4096, 4096)   uint8
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\DAZ\Characters\Genesis9\Base\Genesis9_Mouth_R_1001.jpg of size  (4096, 4096)  and type  JPEG
+Resized to  (1024, 1024)   None
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\Noki\Noki Moonrise\Moonrise - fingersS.png of size  (1024, 1024)  and type  PNG
+Resized to  (1024, 1024)   None
+Converted to greyscale  (1024, 1024)   uint8
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\elf_mc_Roughness_gp_baked.png of size  (4096, 4096)  and type  PNG
+Resized to  (1024, 1024)   None
+Converted to greyscale  (1024, 1024)   uint8
+
+img.shape= (4096, 4096, 1)  dtype= uint8
+new_img.shape= (8192, 8192, 1)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 1)
+img[mask].shape= (4581977, 1)
+new_img[y0:y1, x0:x1][mask]= (4581977, 1)
+
+img.shape= (4096, 4096, 1)  dtype= uint8
+new_img.shape= (8192, 8192, 1)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 1)
+img[mask].shape= (4509882, 1)
+new_img[y0:y1, x0:x1][mask]= (4509882, 1)
+
+img.shape= (4096, 4096, 1)  dtype= uint8
+new_img.shape= (8192, 8192, 1)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 1)
+img[mask].shape= (5828906, 1)
+new_img[y0:y1, x0:x1][mask]= (5828906, 1)
+
+img.shape= (4096, 4096, 1)  dtype= uint8
+new_img.shape= (8192, 8192, 1)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 1)
+img[mask].shape= (5812041, 1)
+new_img[y0:y1, x0:x1][mask]= (5812041, 1)
+
+img.shape= (4096, 4096, 1)  dtype= uint8
+new_img.shape= (8192, 8192, 1)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 1)
+img[mask].shape= (11737560, 1)
+new_img[y0:y1, x0:x1][mask]= (11737560, 1)
+
+img.shape= (4096, 4096, 1)  dtype= uint8
+new_img.shape= (8192, 8192, 1)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 1)
+img[mask].shape= (128767, 1)
+new_img[y0:y1, x0:x1][mask]= (128767, 1)
+
+img.shape= (4096, 4096, 1)  dtype= uint8
+new_img.shape= (8192, 8192, 1)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 1)
+img[mask].shape= (734277, 1)
+new_img[y0:y1, x0:x1][mask]= (734277, 1)
+Resizing  (8192, 8192, 1)  to  (4096, 4096)
+packed.shape= (8192, 8192, 1)
+map_type= Normal
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\Noki\Noki Moonrise\Moonrise - HeadN.png of size  (4096, 4096)  and type  PNG
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\Noki\Noki Moonrise\Moonrise - BodyN.png of size  (4096, 4096)  and type  PNG
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\Noki\Noki Moonrise\Moonrise - ArmsN.png of size  (4096, 4096)  and type  PNG
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\Noki\Noki Moonrise\Moonrise - LegsN.png of size  (4096, 4096)  and type  PNG
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\DAZ\Characters\Genesis9\Base\Genesis9_Mouth_NM_1001.jpg of size  (4096, 4096)  and type  JPEG
+Resized to  (1024, 1024)   None
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\DAZ\Characters\Genesis9\Base\Eyes\Split\Genesis9_Eyes_Iris_04_NM.png of size  (4096, 2048)  and type  PNG
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\textures\original\Noki\Noki Moonrise\Moonrise - fingersN.png of size  (1024, 1024)  and type  PNG
+Resized to  (1024, 1024)   None
+Reading  C:\Users\oelko\Documents\Unity Projects\NsfwGame\ExternalAssets\Daz\MC\elf_mc_Normal_gp_baked.png of size  (4096, 4096)  and type  PNG
+Resized to  (1024, 1024)   None
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (4581977, 3)
+new_img[y0:y1, x0:x1][mask]= (4581977, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (4509882, 3)
+new_img[y0:y1, x0:x1][mask]= (4509882, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (5828906, 3)
+new_img[y0:y1, x0:x1][mask]= (5828906, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (5812041, 3)
+new_img[y0:y1, x0:x1][mask]= (5812041, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (11737560, 3)
+new_img[y0:y1, x0:x1][mask]= (11737560, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (128767, 3)
+new_img[y0:y1, x0:x1][mask]= (128767, 3)
+
+img.shape= (4096, 4096, 3)  dtype= uint8
+new_img.shape= (8192, 8192, 3)
+mask.shape= (4096, 4096)
+new_img[y0:y1, x0:x1].shape= (4096, 4096, 3)
+img[mask].shape= (734277, 3)
+new_img[y0:y1, x0:x1][mask]= (734277, 3)
+Resizing  (8192, 8192, 3)  to  (4096, 4096, 3)
+packed.shape= (8192, 8192, 3)
