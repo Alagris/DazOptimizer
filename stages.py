@@ -650,6 +650,22 @@ class DazOptimizeEyes_operator(bpy.types.Operator):
         return {'FINISHED'}
 
 
+class DazOptimizeEyesKeepMoisture_operator(bpy.types.Operator):
+    """ Optimize eyes """
+    bl_idname = "dazoptim.optim_eyes_with_moisture"
+    bl_label = "Optimize eyes (keep moisture)"
+    bl_options = {"REGISTER", "UNDO"}
+    stage_id = 'n'
+
+    @classmethod
+    def poll(cls, context):
+        return UNLOCK or check_stage(context, [DazSaveTextures_operator], [DazOptimizeEyes_operator])
+
+    def execute(self, context):
+        DazOptimizer().optimize_eyes(False, keep_moisture=True)
+        pass_stage(self)
+        return {'FINISHED'}
+
 class DazOptimizeEyelashes_operator(bpy.types.Operator):
     """ Optimize eyes """
     bl_idname = "dazoptim.optim_eyelashes"

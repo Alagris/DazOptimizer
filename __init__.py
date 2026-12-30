@@ -143,6 +143,7 @@ operators = [
     # EntryProp('penis_texture', str, ''),
     EntryOp(DazSimplifyMaterials_operator, "Simplify materials"),
     EntryOp(DazOptimizeEyes_operator, "Optimize eyes mesh"),
+    EntryOp(DazOptimizeEyesKeepMoisture_operator, "Optimize eyes (keep moisture)"),
     EntryOp(DazOptimizeEyesForToon_operator, "Optimize eyes for toon"),
     EntryOp(DazOptimizeEyelashes_operator, "Optimize eyelashes"),
     EntryFileEnumProp("eyebrows_file", "eyebrows", extension=".png"),

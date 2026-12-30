@@ -499,10 +499,11 @@ class DazOptimizer:
             fix_iris('Left Iris', 'l_eye')
             fix_iris('Right Iris', 'r_eye')
 
-    def optimize_eyes(self, optimize_for_toon=False, hard_toon_edges=False):
+    def optimize_eyes(self, optimize_for_toon=False, hard_toon_edges=False, keep_moisture=False):
         EYES_M = self.get_eyes_mesh()
         is_toon = bpy.context.scene.get('daz_optim_toon')
         is_floating_iris = False
+
         if EYES_M is None:
             eye_socket = DazOptimizer.get_toon_eye_socket_mesh()
             if eye_socket is not None:
@@ -533,14 +534,20 @@ class DazOptimizer:
             optim_toon = optimize_for_toon and is_toon
             is_floating_iris = optim_toon
             max_dist = (0.116 if hard_toon_edges else 0.128) if optim_toon else 0.24
+            max_moisture_dist = 0.95545 - 0.75 if keep_moisture else -1
             min_dist = 0 if optim_toon else 0.038
             for face in bm.faces:
                 for loop in face.loops:
                     loop_uv = loop[uv_layer]
                     uv = np.array(loop_uv.uv)
                     dist = np.linalg.norm(uv % 0.5 - 0.25)
-                    if uv[1] < 0.5 or dist > max_dist or dist < min_dist:
-                        loop.vert.select = True
+                    is_moisture_layer = uv[1] < 0.5
+                    if is_moisture_layer:
+                        if dist > max_moisture_dist:
+                            loop.vert.select = True
+                    else:
+                        if dist > max_dist or dist < min_dist:
+                            loop.vert.select = True
             for v in bm.verts:
                 if v.select:
                     bm.verts.remove(v)
@@ -827,7 +834,7 @@ class DazOptimizer:
             for loop in face.loops:
                 loop_uv = loop[uv_layer]
                 uv = np.array(loop_uv.uv)
-                is_iris = np.linalg.norm(np.mod(uv, 0.5) - 0.25) < iris_uv_radius
+                is_iris = np.logical_and(uv[1] > 0.5, np.linalg.norm(np.mod(uv, 0.5) - 0.25) < iris_uv_radius)
                 full_loop = full_loop and is_iris
             if full_loop:
                 for loop in face.loops:
@@ -3216,6 +3223,8 @@ class DazOptimizer:
         vagina_vertex_group = gp_mesh.vertex_groups['vagina']
         vagina_weights = get_weights_as_array(gp_mesh, vagina_vertex_group)
         for bone_name in tentacle_bones:
+            if gp_mesh.vertex_groups.get(bone_name) is None:
+                continue
             tentacle_weights = get_weights_as_array(gp_mesh, bone_name)
             is_tentacle_vert = tentacle_weights > 0
             tentacle_vert_indices, = np.where(is_tentacle_vert)
