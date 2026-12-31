@@ -494,7 +494,7 @@ Moves the character rig to the configured UE5 pelvis/root position.
 
 #### Duplicate skeleton
 
-Duplicates the body skeleton for animation-conversion workflows. It also keeps the original DAZ skeleton available for conversion back-and-forth operations.
+Duplicates the body skeleton for animation-conversion workflows. The original DAZ skeleton remains the control rig, including Diffeomorphic's helper bones and facial/morph sliders. Use those sliders on the DAZ rig; the duplicate UE5 skeleton is the animation target, not a replacement owner for the Diffeomorphic controls.
 
 #### Convert to UE5 Skeleton
 
@@ -509,6 +509,8 @@ spine1    -> spine_02
 l_hand    -> hand_l
 head      -> head
 ```
+
+This converts the duplicate skeleton. It does not move Diffeomorphic's sliders or facial morph drivers onto the UE5 rig. Continue to use the original DAZ rig for those controls.
 
 #### Reorient bones
 
@@ -569,11 +571,11 @@ Keep clothes, geografts, cum, and hair separate in Blender until export if you w
 
 #### Attach/detach UE5 skeleton
 
-Attaches or detaches the duplicate UE5 skeleton for animation conversion. These buttons are only available after **Duplicate skeleton**.
+**Attach duplicate skeleton** enables the duplicate UE5 rig's pose constraints, making its bones follow the corresponding bones on the original DAZ rig. Use the DAZ rig for Diffeomorphic sliders and as the source of motion; the attached UE5 rig follows it. **Detach duplicate skeleton** disables those constraints, for example after baking when you want to inspect or use the UE5 rig independently. These buttons are available after **Duplicate skeleton**.
 
 #### Bake current DAZ action to UE5
 
-Converts the current DAZ armature action to the attached UE5 skeleton and prepares a root-compatible animation.
+With the duplicate UE5 skeleton attached, this bakes the evaluated pose from the current action on the original DAZ rig onto the UE5 `root` rig over that action's frame range. For mocap, first import or assign the motion to the DAZ rig using your usual retargeting workflow, attach the UE5 skeleton, then bake the action. This operation bakes pose location and rotation; facial slider-driven shape keys continue to work on the mesh and can also be baked and exported as morph animation, separately from this pose bake.
 
 #### Export action to FBX
 
@@ -584,6 +586,8 @@ Exports the active rig action to:
 ```
 
 The action export selects the armature and body mesh and bakes animation across all bones.
+
+Shape-key/morph animation on the body mesh can also be baked and exported. This is separate from **Bake current DAZ action to UE5**, which bakes the rig's pose.
 
 ### Utilities
 
@@ -692,7 +696,7 @@ A common Unreal Engine workflow is:
 12. Apply/verify the pose.
 13. Export the body FBX.
 14. Export clothes, hair, geografts, and cum separately when they are not merged.
-15. Export animations after attaching/baking the duplicate UE5 skeleton.
+15. For animation transfer, use the DAZ rig's sliders and/or assign a mocap action to the DAZ rig, attach the duplicate UE5 skeleton, and bake the action to `root`. Detach afterward if you need the baked UE5 rig to move independently, then export the action. Facial shape-key/morph animation can be baked and exported separately.
 
 Before exporting, inspect:
 
