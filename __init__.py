@@ -126,6 +126,7 @@ operators = [
     EntryOp(LoadMorphs, "Load fav morphs"),
     EntryOp(RebindFavMorphs, "Rebind fav morphs"),
     EntryOp(TransferMorphsToGeografts, "Transfer morphs to geografts"),
+    EntryOp(TransferMorphsToFacialHair, "Transfer morphs to facial hair"),
     EntryAdditionalBonesEnumProp("additional_bones_file"),
     EntryOp(DazAddAdditionalBones_operator, "Apply additional bones"),
     EntryOp(DazAddBreastBones_operator, "Subdivide breast bones"),

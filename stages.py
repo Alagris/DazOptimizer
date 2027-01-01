@@ -767,7 +767,7 @@ class DazTransferFACSToEyebrow_operator(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        return UNLOCK or check_stage(context, [DazMaleLoad_operator], [DazTransferFACSToEyebrow_operator])
+        return UNLOCK or check_stage(context, [DazOptimizeEyebrows_operator], [DazTransferFACSToEyebrow_operator])
 
     def execute(self, context):
         DazOptimizer().transfer_morphs_to_eyebrows()
@@ -1723,6 +1723,21 @@ class TransferMorphsToGeografts(bpy.types.Operator):
         pass_stage(self)
         return {'FINISHED'}
 
+class TransferMorphsToFacialHair(bpy.types.Operator):
+    """ transfer morphs to facial hair """
+    bl_idname = "dazoptim.transfer_morphs_to_facial_hair"
+    bl_label = "Transfer morphs to facial hair"
+    bl_options = {"REGISTER", "UNDO"}
+    stage_id = '`'
+
+    @classmethod
+    def poll(cls, context):
+        return UNLOCK or check_stage(context, [LoadMorphs], [DazMergeGrografts_operator])
+
+    def execute(self, context):
+        DazOptimizer().transfer_morphs_to_facial_hair()
+        pass_stage(self)
+        return {'FINISHED'}
 
 class TransferMorphsToClothes(bpy.types.Operator):
     """ transfer morphs to clothes """

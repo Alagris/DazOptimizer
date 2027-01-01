@@ -503,6 +503,17 @@ class DazOptimizer:
         EYES_M = self.get_eyes_mesh()
         is_toon = bpy.context.scene.get('daz_optim_toon')
         is_floating_iris = False
+        eye_material = None
+
+        if EYES_M is not None and not is_toon and len(EYES_M.material_slots) > 1:
+            eye_material = next(
+                (
+                    slot.material
+                    for slot in EYES_M.material_slots
+                    if slot.material is not None and 'moist' not in slot.material.name.casefold()
+                ),
+                None,
+            )
 
         if EYES_M is None:
             eye_socket = DazOptimizer.get_toon_eye_socket_mesh()
@@ -556,6 +567,22 @@ class DazOptimizer:
             bpy.ops.object.material_slot_remove_unused()
 
             if not is_toon:
+                if eye_material is not None:
+                    material_index = next(
+                        (
+                            slot.slot_index
+                            for slot in EYES_M.material_slots
+                            if slot.material == eye_material
+                        ),
+                        None,
+                    )
+                    if material_index is None:
+                        EYES_M.data.materials.append(eye_material)
+                        material_index = len(EYES_M.material_slots) - 1
+                    EYES_M.active_material_index = material_index
+                elif EYES_M.material_slots:
+                    EYES_M.active_material_index = 0
+
                 bpy.ops.object.mode_set(mode='EDIT')
                 me = bpy.context.object.data
                 bm = bmesh.from_edit_mesh(me)
@@ -2971,6 +2998,24 @@ class DazOptimizer:
             hide_object(c.obj, False)
             c.obj.select_set(True)
         bpy.ops.daz.transfer_shapekeys('INVOKE_DEFAULT', bodypart='NoFace', useOverwrite=False)
+
+    def transfer_morphs_to_facial_hair(self):
+        body_mesh = self.get_body_mesh()
+        if body_mesh.data.shape_keys is None:
+            return
+
+        targets = []
+        for obj in (self.get_eyelashes_mesh(), self.get_eyebrows()):
+            if obj is not None and obj != body_mesh and obj not in targets:
+                targets.append(obj)
+        if not targets:
+            return
+
+        select_object(body_mesh)
+        for obj in targets:
+            hide_object(obj, False)
+            obj.select_set(True)
+        bpy.ops.daz.transfer_shapekeys('INVOKE_DEFAULT', bodypart='Face', useOverwrite=False)
 
     def transfer_morphs_to_cum(self):
         BODY_M = self.get_body_mesh()
